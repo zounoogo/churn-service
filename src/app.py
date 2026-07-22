@@ -1,24 +1,22 @@
+import os
 from contextlib import asynccontextmanager
 
 import pandas as pd
-import mlflow
-import mlflow.sklearn
+import joblib
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
-MODEL_URI = "models:/churn-model/latest"   # always the newest registered version
+# Load from a portable file; path is configurable via env var (Docker sets this)
+MODEL_PATH = os.getenv("MODEL_PATH", "artifacts/model.joblib")
 
 ml_models = {}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Runs ONCE at startup — load the model into memory
-    ml_models["churn"] = mlflow.sklearn.load_model(MODEL_URI)
-    print(f"Loaded model from {MODEL_URI}")
+    ml_models["churn"] = joblib.load(MODEL_PATH)
+    print(f"Loaded model from {MODEL_PATH}")
     yield
-    # Runs at shutdown
     ml_models.clear()
 
 

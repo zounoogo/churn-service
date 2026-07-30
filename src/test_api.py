@@ -1,6 +1,6 @@
 import requests
 
-BASE = "http://localhost:8000"
+BASE = "https://churn-service-465y.onrender.com"
 
 customer = {
     "gender": "Female", "SeniorCitizen": 0, "Partner": "Yes", "Dependents": "No",

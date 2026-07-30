@@ -14,4 +14,7 @@ COPY src/app.py ./app.py
 EXPOSE 8000
 
 # 0.0.0.0 is REQUIRED so the app is reachable from outside the container
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# Shell form (no brackets) so ${PORT} gets expanded by the shell.
+# Falls back to 8000 locally, where PORT isn't set.
+CMD uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}

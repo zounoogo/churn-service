@@ -6,4 +6,5 @@ mlflow.db
 mlruns/
 mlartifacts/
 mlp.pt
-artifacts/
+artifacts/*
+!artifacts/model.joblib

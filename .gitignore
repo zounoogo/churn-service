@@ -8,3 +8,4 @@ mlartifacts/
 mlp.pt
 artifacts/*
 !artifacts/model.joblib
+reports/

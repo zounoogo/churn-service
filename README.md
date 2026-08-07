@@ -70,10 +70,9 @@ The interesting finding is a deliberate one: **the simpler model won.**
 
 | Model | ROC-AUC | Churn recall | Notes |
 |---|---|---|---|
-| Logistic Regression (baseline) | `0.__` | `0.__` | Registered & deployed |
-| PyTorch MLP | `0.__` | `0.__` | Benchmarked, not shipped |
+| Logistic Regression (baseline) | `0.840` | `0.791` | Registered & deployed |
+| PyTorch MLP | `0.839` | `0.791` | Benchmarked, not shipped |
 
-> _Replace the `0.__` cells with your actual metrics from MLflow._
 
 On small, structured tabular data, a well-regularized linear model matches or beats a neural network while being far cheaper to serve and maintain. Shipping the logistic regression — and being able to explain *why* — is a deliberate engineering decision, not a limitation. Class imbalance (~27% churn) is handled with balanced class weighting so the model catches leavers rather than optimizing raw accuracy.
 
@@ -115,7 +114,7 @@ Response:
 { "churn_probability": 0.61, "churn_prediction": 1, "risk_level": "medium" }
 ```
 
-![Drift report](docs/drift_report.png)
+![API docs](docs/swagger.png)
 
 
 ## Running it locally

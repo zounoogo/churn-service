@@ -77,7 +77,7 @@ The simpler model won.
 | PyTorch MLP | `0.839` | `0.791` | Benchmarked, not shipped |
 
 
-On small, structured tabular data, a well-regularized linear model matches or beats a neural network while being far cheaper to serve and maintian. That is why the logistic regression is the one deployed. Class imbalance (~27% churn) is handled with balanced class weighting so the model catches leavers rather than optimizing raw accuracy.
+On small, structured tabular data, a well-regularized linear model matches or beats a neural network while being far cheaper to serve and maintain. That is why the logistic regression is the one deployed. Class imbalance (~27% churn) is handled with balanced class weighting so the model catches leavers rather than optimizing raw accuracy.
 
 ## Monitoring: data drift
 

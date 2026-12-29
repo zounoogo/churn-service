@@ -16,9 +16,9 @@
 
 > Hosted on Render's free tier: the first request may take about 60 s while the service wakes up.
 
-## What this project demonstrates
+## What's in it
 
-This is a single repository that takes a supervised model through every stage of a production lifecycle:
+One repository takes a supervised model from the database to production:
 
 - **Data** loaded from a real **PostgreSQL** database (not a CSV)
 - **Two models** trained and compared: a scikit-learn baseline and a PyTorch neural network
@@ -65,11 +65,11 @@ flowchart LR
 
 ## Dataset
 
-[Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) — 7,043 customers, 19 features (contract type, tenure, monthly charges, services), binary churn label. Chosen because banks, insurers, and telecoms are the largest ML employers in the target market, and churn/retention is a canonical problem for them.
+[Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn): 7,043 customers, 19 features (contract type, tenure, monthly charges, services), binary churn label. Churn is a common problem for banks, insurers and telecoms.
 
 ## Modeling approach & results
 
-The interesting finding is a deliberate one: **the simpler model won.**
+The simpler model won.
 
 | Model | ROC-AUC | Churn recall | Notes |
 |---|---|---|---|
@@ -77,16 +77,16 @@ The interesting finding is a deliberate one: **the simpler model won.**
 | PyTorch MLP | `0.839` | `0.791` | Benchmarked, not shipped |
 
 
-On small, structured tabular data, a well-regularized linear model matches or beats a neural network while being far cheaper to serve and maintain. Shipping the logistic regression — and being able to explain *why* — is a deliberate engineering decision, not a limitation. Class imbalance (~27% churn) is handled with balanced class weighting so the model catches leavers rather than optimizing raw accuracy.
+On small, structured tabular data, a well-regularized linear model matches or beats a neural network while being far cheaper to serve and maintian. That is why the logistic regression is the one deployed. Class imbalance (~27% churn) is handled with balanced class weighting so the model catches leavers rather than optimizing raw accuracy.
 
 ## Monitoring: data drift
 
-A script compares incoming batches against the training distribution using Evidently. Demonstrated with two contrasting batches:
+A script compares incoming batches against the training distribution using Evidently. I tried it on two batches:
 
 | Batch | Drifted columns | Interpretation |
 |---|---|---|
-| Random 30% sample | **0 / 19** | Looks like training data — no false alarm |
-| New customers (tenure < 12) | **13 / 19** | Real distribution shift correctly detected |
+| Random 30% sample | 0 / 19 | Looks like training data, no false alarm |
+| New customers (tenure < 12) | 13 / 19 | Real distribution shift correctly detected |
 
 ![Drift report](docs/drift_report.png)
 
@@ -180,13 +180,13 @@ churn-service/
 
 ## Known limitations & next steps
 
-Honest scope, and what a production version would add:
+What a production version would still need:
 
-- **No automated retraining** — drift is detected but retraining is manual. Next: a scheduled pipeline that retrains and re-registers when drift crosses a threshold.
-- **No API authentication** — the endpoint is open. Next: API keys or OAuth.
-- **Cold starts** — the free hosting tier sleeps after 15 min idle. A paid instance removes this.
-- **Single model, single dataset** — the pipeline is dataset-agnostic and could swap in a harder problem (e.g. Home Credit Default Risk) with minimal change.
-- **Tests are minimal** — a behavioral smoke test exists; next would be a full CI suite running on every push.
+- No automated retraining: drift is detected but retraining is manual. Next: a scheduled pipeline that retrains and re-registers when drift crosses a threshold.
+- No API authentication: the endpoint is open. Next: API keys or OAuth.
+- Cold starts: the free hosting tier sleeps after 15 min idle. A paid instance removes this.
+- Single model, single dataset: the pipeline is dataset-agnostic and could swap in a harder problem (e.g. Home Credit Default Risk) with minimal change.
+- Tests are minimal: a behavioral smoke test exists; next would be a full CI suite running on every push.
 
 ## License
 

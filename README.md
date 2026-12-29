@@ -1,17 +1,20 @@
-# Customer Churn Prediction Service
+<h1 align="center">Customer Churn Prediction Service</h1>
 
-An end-to-end machine learning service that predicts customer churn — taken from **raw data in a database** all the way to a **monitored, publicly deployed API**. Built to demonstrate production-shaped ML engineering, not just notebook modeling.
+<p align="center">From raw data in PostgreSQL to a monitored, publicly deployed prediction API</p>
 
-**🔗 Live API:** https://churn-service-465y.onrender.com
-> Hosted on Render's free tier — the first request may take ~60s while the service wakes from idle.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white" alt="MLflow">
+  <img src="https://img.shields.io/badge/License_MIT-16a34a?style=flat-square" alt="License MIT">
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-serving-009688)
-![Docker](https://img.shields.io/badge/Docker-containerized-2496ED)
-![MLflow](https://img.shields.io/badge/MLflow-tracking-0194E2)
-![License: MIT](https://img.shields.io/badge/License-MIT-green)
+<p align="center"><a href="https://churn-service-465y.onrender.com/docs">Live API</a> · <a href="#architecture">Architecture</a> · <a href="#modeling-approach--results">Results</a> · <a href="#running-it-locally">Run it locally</a></p>
 
----
+> Hosted on Render's free tier: the first request may take about 60 s while the service wakes up.
 
 ## What this project demonstrates
 
@@ -78,7 +81,7 @@ On small, structured tabular data, a well-regularized linear model matches or be
 
 ## Monitoring: data drift
 
-A scheduled job compares incoming batches against the training distribution using Evidently. Demonstrated with two contrasting batches:
+A script compares incoming batches against the training distribution using Evidently. Demonstrated with two contrasting batches:
 
 | Batch | Drifted columns | Interpretation |
 |---|---|---|
@@ -91,12 +94,12 @@ In production, a drift count over a threshold would trigger an alert to investig
 
 ## Using the live API
 
-Interactive docs (easiest): open **https://YOUR-SERVICE.onrender.com/docs** and use *Try it out* on `POST /predict`.
+Interactive docs (easiest): open **https://churn-service-465y.onrender.com/docs** and use *Try it out* on `POST /predict`.
 
 Or call it directly:
 
 ```bash
-curl -X POST https://YOUR-SERVICE.onrender.com/predict \
+curl -X POST https://churn-service-465y.onrender.com/predict \
   -H "Content-Type: application/json" \
   -d '{
     "gender": "Female", "SeniorCitizen": 0, "Partner": "Yes", "Dependents": "No",

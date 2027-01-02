@@ -3,7 +3,7 @@
 <p align="center">From raw data in PostgreSQL to a monitored, publicly deployed prediction API</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13">
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
@@ -114,7 +114,7 @@ curl -X POST https://churn-service-465y.onrender.com/predict \
 Response:
 
 ```json
-{ "churn_probability": 0.61, "churn_prediction": 1, "risk_level": "medium" }
+{ "churn_probability": 0.8348, "churn_prediction": 1, "risk_level": "high" }
 ```
 
 ![API docs](docs/swagger.png)
@@ -122,7 +122,7 @@ Response:
 
 ## Running it locally
 
-**Prerequisites:** Python 3.12, PostgreSQL, Docker.
+**Prerequisites:** Python 3.13, PostgreSQL, Docker.
 
 ```bash
 # 1. Clone and set up the environment
